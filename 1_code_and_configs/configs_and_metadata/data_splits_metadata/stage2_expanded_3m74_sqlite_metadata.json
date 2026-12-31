@@ -1,0 +1,20 @@
+{
+  "images": 321837,
+  "base_images_ep0": 262927,
+  "appended_images": 58910,
+  "appended_actions": 738872,
+  "source_root": "/scratch/gui_grounding/data_highres/packed_raw",
+  "domain_counts": {
+    "groundcua": 130513,
+    "groundgui_rl": 50400,
+    "molmopoint": 140924
+  },
+  "action_totals": {
+    "groundcua": 1702668,
+    "groundgui_rl": 50400,
+    "molmopoint": 1985808
+  },
+  "total_box_actions": 3738876,
+  "skipped": 0,
+  "recipe": "full_3.90M_uncapped_highres_appended_after_262927"
+}

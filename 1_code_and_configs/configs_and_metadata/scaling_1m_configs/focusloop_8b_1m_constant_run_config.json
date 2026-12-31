@@ -1,0 +1,21 @@
+{
+  "stage": "full",
+  "initialization": "/scratch/gui_grounding/scaling_exp/init_ckpts/FocusLoop-8B-Warmup-best",
+  "data": "/scratch/gui_grounding/scaling_exp/subsets/sqlite_1000k",
+  "original_conversation_examples": 82283,
+  "epochs": 1,
+  "steps_per_epoch": 2572,
+  "full_epoch_optimizer_steps": 2572,
+  "resume_step": 0,
+  "world_size": 8,
+  "batch_per_gpu": 1,
+  "gradient_accumulation_steps": 4,
+  "effective_batch": 32,
+  "learning_rate": 3e-06,
+  "head_learning_rate": 1.5e-05,
+  "lr_scheduler": "constant_with_warmup",
+  "warmup_steps": 78,
+  "latent_tokens": 1,
+  "actor_implementation": "joint_query_loop2_14x14_query1",
+  "actor_source": "hidden"
+}

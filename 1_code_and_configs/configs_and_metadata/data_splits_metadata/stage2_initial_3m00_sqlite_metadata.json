@@ -1,0 +1,19 @@
+{
+  "images": 262927,
+  "source_root": "/scratch/gui_grounding/data_highres/packed_raw",
+  "domain_counts": {
+    "groundcua": 114151,
+    "groundgui_rl": 50400,
+    "molmopoint": 98376
+  },
+  "action_totals": {
+    "groundcua": 1503182,
+    "groundgui_rl": 50400,
+    "molmopoint": 1446422
+  },
+  "total_box_actions": 3000004,
+  "skipped": 0,
+  "recipe": "3.00M_text_enriched_clean_highres",
+  "mp_literal_name_prompts": 825052,
+  "gc_cursor_noise_dropped": 3498
+}

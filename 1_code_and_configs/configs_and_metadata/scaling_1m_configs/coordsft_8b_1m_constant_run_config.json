@@ -1,0 +1,16 @@
+{
+  "method": "qwen3vl_standard_coord_sft",
+  "initialization": "/scratch/gui_grounding/scaling_exp/init_ckpts/Qwen3-VL-8B-Instruct",
+  "data": "/scratch/gui_grounding/scaling_exp/subsets/sqlite_1000k",
+  "original_conversation_examples": 82283,
+  "epochs": 1,
+  "steps_per_epoch": 2572,
+  "full_epoch_optimizer_steps": 2572,
+  "world_size": 8,
+  "batch_per_gpu": 1,
+  "gradient_accumulation_steps": 4,
+  "effective_batch": 32,
+  "learning_rate": 3e-06,
+  "lr_scheduler": "constant_with_warmup",
+  "warmup_steps": 78
+}

@@ -1,0 +1,261 @@
+{
+  "benchmarks": {
+    "ScreenSpot-Pro": {
+      "dataset_repo": "likaixin/ScreenSpot-Pro",
+      "revision": "210e78d3844251110bff86c95835ebd37a6930fa",
+      "sha256_merged_all_json": "7980c4ed7f662b9bee19b3f16e47966bcbe83fbc9962a6001f3034e85a726153",
+      "num_samples": 1581,
+      "split_rule": "Official test set (all 1,581 desktop high-resolution samples across 6 domain groups and Text/Icon UI types)."
+    },
+    "OSWorld-G": {
+      "dataset_repo": "xlang-ai/OSWorld-G",
+      "file": "benchmark/OSWorld-G.json + benchmark/classification_result.json",
+      "total_samples": 564,
+      "evaluated_non_refusal_samples": 510,
+      "excluded_refusal_samples": 54,
+      "split_rule": "Following standard positive-grounding evaluation (osg_prep.py & osg_agg.py), all 510 non-refusal samples (bbox + polygon) are used for Table 1; all 564 raw outputs (including the 54 refusal samples) are preserved in 3_main_eval_logs_and_outputs/osworld_g/."
+    },
+    "General_Capability": {
+      "MATH-500": {
+        "repo": "HuggingFaceH4/MATH-500",
+        "split": "test",
+        "num_samples": 500
+      },
+      "MMLU-Pro": {
+        "repo": "TIGER-Lab/MMLU-Pro",
+        "split": "test",
+        "num_samples": 12032
+      },
+      "MMMU": {
+        "repo": "MMMU/MMMU",
+        "split": "validation",
+        "num_samples": 900
+      },
+      "MMStar": {
+        "repo": "Lin-Chen/MMStar",
+        "split": "val",
+        "num_samples": 1500
+      },
+      "decoding_config": "Official Qwen3-VL-8B-Instruct sampling: do_sample=True, temperature=0.7, top_p=0.8, top_k=20, max_new_tokens=4096."
+    }
+  },
+  "training_datasets": {
+    "sources": [
+      {
+        "name": "GroundCUA",
+        "citation": "Feizi et al., 2026 (arXiv:2511.07332)",
+        "stage1_convs": 87027,
+        "stage1_actions": 1176340,
+        "stage2_convs": 130513,
+        "stage2_actions": 1702668
+      },
+      {
+        "name": "GroundGUI-RL",
+        "citation": "Xie et al., 2026 (arXiv:2610.19100)",
+        "stage1_convs": 25200,
+        "stage1_actions": 25200,
+        "stage2_convs": 50400,
+        "stage2_actions": 50400
+      },
+      {
+        "name": "MolmoPoint-GUISyn",
+        "citation": "Clark et al., 2026 (arXiv:2603.28069)",
+        "stage1_convs": 51927,
+        "stage1_actions": 793148,
+        "stage2_convs": 140924,
+        "stage2_actions": 1985808
+      }
+    ],
+    "stage1_total": {
+      "conversations": 164154,
+      "actions": 1994688
+    },
+    "stage2_total": {
+      "conversations": 321837,
+      "actions": 3738876
+    },
+    "controlled_1m_scaling_subset": {
+      "seed": 2026,
+      "conversations": 82283,
+      "actions": 1000004,
+      "milestones_steps": [
+        0,
+        258,
+        514,
+        1030,
+        2059,
+        2572
+      ],
+      "milestones_actions": [
+        "0",
+        "100k",
+        "200k",
+        "400k",
+        "800k",
+        "1M"
+      ]
+    }
+  },
+  "evaluated_models": [
+    {
+      "eval_tag_sspro": "qwen25vl_3b",
+      "eval_tag_osg": "qwen25vl_3b",
+      "paper_name": "Qwen2.5-VL-3B",
+      "scale_group": "small",
+      "model_version_or_repo": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "adapter_class": "qwen25vl"
+    },
+    {
+      "eval_tag_sspro": "qw2b",
+      "eval_tag_osg": "qw2b",
+      "paper_name": "Qwen3-VL-2B",
+      "scale_group": "small",
+      "model_version_or_repo": "Qwen/Qwen3-VL-2B-Instruct",
+      "adapter_class": "qwen3vl"
+    },
+    {
+      "eval_tag_sspro": "guiactor_3b",
+      "eval_tag_osg": "guiactor_3b",
+      "paper_name": "GUI-Actor-3B",
+      "scale_group": "small",
+      "model_version_or_repo": "microsoft/GUI-Actor-3B-Qwen2.5-VL",
+      "adapter_class": "guiactor"
+    },
+    {
+      "eval_tag_sspro": "guiaima_3b",
+      "eval_tag_osg": "guiaima_3b",
+      "paper_name": "GUI-AIMA-3B",
+      "scale_group": "small",
+      "model_version_or_repo": "smz8599/GUI-AIMA-3B",
+      "adapter_class": "guiaima"
+    },
+    {
+      "eval_tag_sspro": "maiui2b",
+      "eval_tag_osg": "maiui2b",
+      "paper_name": "MAI-UI-2B",
+      "scale_group": "small",
+      "model_version_or_repo": "Tongyi-MAI/MAI-UI-2B",
+      "adapter_class": "maiui"
+    },
+    {
+      "eval_tag_sspro": "owl15_2b",
+      "eval_tag_osg": "owl15_2b",
+      "paper_name": "GUI-Owl-1.5-2B",
+      "scale_group": "small",
+      "model_version_or_repo": "mPLUG/GUI-Owl-1.5-2B-Instruct",
+      "adapter_class": "owl15"
+    },
+    {
+      "eval_tag_sspro": "venus2b",
+      "eval_tag_osg": "venus2b",
+      "paper_name": "UI-Venus-1.5-2B",
+      "scale_group": "small",
+      "model_version_or_repo": "inclusionAI/UI-Venus-1.5-2B",
+      "adapter_class": "venus15"
+    },
+    {
+      "eval_tag_sspro": "fl2b_3m7_last",
+      "eval_tag_osg": "fl2b_3m7_last",
+      "paper_name": "FocusLoop-2B",
+      "scale_group": "small",
+      "model_version_or_repo": "Ours (Qwen3-VL-2B-Instruct + FocusLoop 3.74M SFT, last)",
+      "adapter_class": "focusloop"
+    },
+    {
+      "eval_tag_sspro": "qwen25vl_7b",
+      "eval_tag_osg": "qwen25vl_7b",
+      "paper_name": "Qwen2.5-VL-7B",
+      "scale_group": "large",
+      "model_version_or_repo": "Qwen/Qwen2.5-VL-7B-Instruct",
+      "adapter_class": "qwen25vl"
+    },
+    {
+      "eval_tag_sspro": "qw8b",
+      "eval_tag_osg": "qw8b",
+      "paper_name": "Qwen3-VL-8B",
+      "scale_group": "large",
+      "model_version_or_repo": "Qwen/Qwen3-VL-8B-Instruct",
+      "adapter_class": "qwen3vl"
+    },
+    {
+      "eval_tag_sspro": "guiactor_7b",
+      "eval_tag_osg": "guiactor_7b",
+      "paper_name": "GUI-Actor-7B",
+      "scale_group": "large",
+      "model_version_or_repo": "microsoft/GUI-Actor-7B-Qwen2.5-VL",
+      "adapter_class": "guiactor"
+    },
+    {
+      "eval_tag_sspro": "uitars15_7b",
+      "eval_tag_osg": "uitars15_7b",
+      "paper_name": "UI-TARS-1.5-7B",
+      "scale_group": "large",
+      "model_version_or_repo": "ByteDance-Seed/UI-TARS-1.5-7B",
+      "adapter_class": "uitars15"
+    },
+    {
+      "eval_tag_sspro": "holo2_8b",
+      "eval_tag_osg": "holo2_8b",
+      "paper_name": "Holo2-8B",
+      "scale_group": "large",
+      "model_version_or_repo": "Hcompany/Holo2-8B",
+      "adapter_class": "holo2"
+    },
+    {
+      "eval_tag_sspro": "maiui8b",
+      "eval_tag_osg": "maiui8b",
+      "paper_name": "MAI-UI-8B",
+      "scale_group": "large",
+      "model_version_or_repo": "Tongyi-MAI/MAI-UI-8B",
+      "adapter_class": "maiui"
+    },
+    {
+      "eval_tag_sspro": "owl15_8b",
+      "eval_tag_osg": "owl15_8b",
+      "paper_name": "GUI-Owl-1.5-8B",
+      "scale_group": "large",
+      "model_version_or_repo": "mPLUG/GUI-Owl-1.5-8B-Instruct",
+      "adapter_class": "owl15"
+    },
+    {
+      "eval_tag_sspro": "venus8b",
+      "eval_tag_osg": "venus8b",
+      "paper_name": "UI-Venus-1.5-8B",
+      "scale_group": "large",
+      "model_version_or_repo": "inclusionAI/UI-Venus-1.5-8B",
+      "adapter_class": "venus15"
+    },
+    {
+      "eval_tag_sspro": "kvground8b",
+      "eval_tag_osg": "kvground8b",
+      "paper_name": "KV-Ground-8B",
+      "scale_group": "large",
+      "model_version_or_repo": "vocaela/KV-Ground-8B",
+      "adapter_class": "kvground"
+    },
+    {
+      "eval_tag_sspro": "indeed8b_kvp",
+      "eval_tag_osg": "indeed8b_kvp",
+      "paper_name": "Indeed-UI-8B",
+      "scale_group": "large",
+      "model_version_or_repo": "ModelScope: IntellgenceIndeed/Indeed-UI-8B",
+      "adapter_class": "kvground"
+    },
+    {
+      "eval_tag_sspro": "fl8b_3m7_last",
+      "eval_tag_osg": "fl8b_3m7_last",
+      "paper_name": "FocusLoop-8B",
+      "scale_group": "large",
+      "model_version_or_repo": "Ours (Qwen3-VL-8B-Instruct + FocusLoop 3.74M SFT, last)",
+      "adapter_class": "focusloop"
+    },
+    {
+      "eval_tag_sspro": "holo2_4b",
+      "eval_tag_osg": "holo2_4b",
+      "paper_name": "Holo2-4B (shown in Figure 1c Pareto scatter)",
+      "scale_group": "4B",
+      "model_version_or_repo": "Hcompany/Holo2-4B",
+      "adapter_class": "holo2"
+    }
+  ]
+}
